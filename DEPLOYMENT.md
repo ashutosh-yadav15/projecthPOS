@@ -1,7 +1,7 @@
 # Deployment notes
 
 ## Requirements
-- Node.js 20+
+- Node.js 20.19+ (CI uses Node 24)
 - MongoDB 7+ or a supported MongoDB Atlas cluster
 - Hosting for Express API and React static build
 
@@ -25,6 +25,7 @@ Deploy client/dist to a static host. Forward /api/* to Express and configure an 
 - Add structured logging, error monitoring and uptime alerts.
 - Review GST and invoice settings with the restaurant's accountant.
 - Run npm run check before release.
+- Review npm audit output before release.
 - Never store secrets in Git or frontend build variables other than the public Google OAuth client ID.
 
 The current auth cookie is HttpOnly and SameSite=Lax. For split-site deployments, use a deliberate CSRF and cookie architecture rather than casually changing cookie flags.
