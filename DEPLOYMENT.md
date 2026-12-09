@@ -10,7 +10,7 @@ Server environment: NODE_ENV, PORT, MONGODB_URI, JWT_SECRET (32+ random characte
 Client environment: VITE_GOOGLE_CLIENT_ID.
 
 ## Build and start
-npm install
+npm ci
 npm run build
 npm start
 
