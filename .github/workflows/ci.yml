@@ -24,6 +24,6 @@ jobs:
           npm audit --json > npm-audit.json || true
           node -e "const r=require('./npm-audit.json'); const rows=Object.entries(r.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,direct:v.isDirect,range:v.range,fixAvailable:v.fixAvailable})); console.log(JSON.stringify(rows,null,2));"
       - name: Enforce dependency audit
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - name: Run tests and build
         run: npm run check
