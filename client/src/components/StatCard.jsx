@@ -1,0 +1,2 @@
+import{ArrowUpRight}from'lucide-react';
+export default function StatCard({label,value,helper,icon:Icon}){return <article className="stat-card"><div className="stat-icon">{Icon?<Icon size={19}/>:<ArrowUpRight size={19}/>}</div><p className="stat-label">{label}</p><strong>{value}</strong><span>{helper}</span></article>;}
