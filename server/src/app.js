@@ -1,0 +1,11 @@
+import express from'express';
+import cors from'cors';import helmet from'helmet';import cookieParser from'cookie-parser';import morgan from'morgan';import rateLimit from'express-rate-limit';
+import authRoutes from'./routes/auth.js';import restaurantRoutes from'./routes/restaurant.js';import menuRoutes from'./routes/menu.js';import orderRoutes from'./routes/orders.js';import reportRoutes from'./routes/reports.js';
+const app=express(),origins=(process.env.CLIENT_ORIGIN||'http://localhost:5173').split(',').map(v=>v.trim());
+app.disable('x-powered-by');app.use(helmet());app.use(cors({origin(origin,cb){if(!origin||origins.includes(origin))return cb(null,true);return cb(new Error('Origin is not allowed by CORS'));},credentials:true}));
+app.use(express.json({limit:'1mb'}));app.use(cookieParser());if(process.env.NODE_ENV!=='test')app.use(morgan('tiny'));
+const limiter=rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:'draft-7',legacyHeaders:false});
+app.get('/api/health',(req,res)=>res.json({status:'ok'}));app.use('/api/auth',limiter,authRoutes);app.use('/api/restaurant',restaurantRoutes);app.use('/api/menu',menuRoutes);app.use('/api/orders',orderRoutes);app.use('/api/reports',reportRoutes);
+app.use((req,res)=>res.status(404).json({message:'Route not found'}));
+app.use((err,req,res,next)=>{if(res.headersSent)return next(err);const status=err.statusCode||(err.name==='ValidationError'?400:err.code===11000?409:500);if(status>=500)console.error(err);res.status(status).json({message:status>=500?'Something went wrong. Please try again.':err.message,...(process.env.NODE_ENV!=='production'&&status>=500?{detail:err.message}:{})});});
+export default app;
